@@ -16,3 +16,8 @@ How they were recorded:
 - A real, headed Google Chrome window captured with ffmpeg (`x11grab`). Not edited, only converted to GIF (the .mp4 files are the original recordings).
 - Key presses are sent through the Chrome DevTools Protocol (Puppeteer's `page.keyboard`), which Chrome handles like real key presses (Tab moves focus natively). Mouse clicks are used only to reach the checkpoint and open the Lesson Info card.
 - The black box in the bottom-right corner was added by the recording script. It shows the last key pressed and the current step. It can't take focus and doesn't change the page's behaviour.
+
+### 27787/ PR proof (prepared for the pull request)
+- `after-3g.gif` / `.mp4`: same keyboard steps as `after`, with the network throttled to Chrome's "3G" preset (562.5 ms latency, 1.6 Mbps down, 750 kbps up) after the page loaded.
+- `pr-proof/mobile-*`: 390×844 touch viewport (headless Chrome emulation). The panel looks the same on develop and on the fix branch, and tapping Sign in opens the login page.
+- `pr-proof/arabic-*`: site language set to Arabic. On the fix branch, Sign in (تسجيل الدخول) has keyboard focus; on develop, Tab never reaches it.
